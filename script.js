@@ -6,6 +6,17 @@ document.addEventListener('DOMContentLoaded', function() {
     initPortfolio();
 });
 
+document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    emailjs.sendForm('service_z6tqysu', 'template_ft82sji', this
+    ).then(function(){
+        showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
+        this.reset();
+    }, function(error){
+        showNotification('Message failed to send. Please try again.', 'error');
+    });
+});
+
 // Main Portfolio Initialization
 function initPortfolio() {
     initNavigation();
@@ -17,6 +28,7 @@ function initPortfolio() {
     initSkillAnimations();
     initScrollProgress();
 }
+
 
 // Mobile Navigation Toggle
 function initNavigation() {
